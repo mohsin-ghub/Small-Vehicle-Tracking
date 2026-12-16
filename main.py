@@ -192,8 +192,8 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--input", default=Path("data/vehicle_tracking_demo.mp4"), type=Path)
+    parser.add_argument("--output", default=Path("outputs/tracked.mp4"), type=Path)
     parser.add_argument("--weights", type=Path, default=ROOT / "yolo11n.pt")
     parser.add_argument("--imgsz", type=int, default=960)
     parser.add_argument("--conf", type=float, default=0.20)

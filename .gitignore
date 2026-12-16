@@ -21,3 +21,34 @@ Thumbs.db
 .env.*
 *.pem
 *.key
+
+# Local experiments, downloads and personal settings
+/experiments/
+/rerun/
+/data/originals/
+/outputs/previous_experiments/test_run/
+/Ultralytics/
+*.tmp
+*.bak
+*.pfx
+*.p12
+*.safetensors
+*.pth
+*.ckpt
+*.local
+credentials*.json
+secrets*.json
+.netrc
+.venv*/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Only the credited Taipei adaptations are distributable here.
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+!/data/input.mp4
+!/outputs/previous_experiments/tracked_old.mp4

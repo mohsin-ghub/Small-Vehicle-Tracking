@@ -51,7 +51,7 @@ class Track:
             self.history.clear()
         self.last, self.seen = det, now
         self.labels[det.label] += 1
-        self.history.append((now, point))
+        self.history.append((now, point, det.box))
         while now - self.history[0][0] > 0.9:
             self.history.popleft()
         if len(self.history) < 4:
@@ -59,14 +59,20 @@ class Track:
         elapsed = now - self.history[0][0]
         if elapsed < 0.29:
             return
-        points = np.array([p for _, p in self.history])
+        points = np.array([p for _, p, _ in self.history])
         delta = points[-1] - points[0]
         net = np.linalg.norm(delta)
         steps = np.diff(points, axis=0)
-        progress = np.count_nonzero(steps @ delta > 0.6 * net)
         threshold = max(4.0, 0.17 * np.linalg.norm(self.size))
         speed = np.linalg.norm(self.velocity)
-        if net >= threshold and speed >= threshold and progress >= 2:
+        # Changing only one edge can move the center of a stationary box.
+        # Check that both edges advance along the main direction of travel.
+        axis = int(np.argmax(np.abs(delta)))
+        shift = (det.box - self.history[0][2]) * np.sign(delta[axis])
+        translated = min(shift[axis], shift[axis + 2]) >= 0.25 * threshold
+        forward = steps @ delta / max(net, 1e-9)
+        sustained = np.count_nonzero(forward > max(0.6, threshold / len(steps))) > len(steps) / 2
+        if net >= threshold and speed >= threshold and sustained and translated:
             self.moving = True
         elif elapsed >= 0.65 and (net < threshold or speed < 0.55 * threshold):
             self.moving = False

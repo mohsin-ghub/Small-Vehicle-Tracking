@@ -29,6 +29,15 @@ class TrackerTest(unittest.TestCase):
             self.assertEqual(self.step(t, bike(100+(t%3)-1, 100+(t%5)/2)), [])
         self.assertEqual(self.tracker.next_id, 1)
 
+    def test_stationary_box_shrinks_from_one_side(self):
+        for frame in range(5):
+            box = np.array([50 + 10*frame, 50, 130, 110], dtype=float)
+            self.assertEqual(self.step(frame, Detection(box, "motorcycle", 0.8)), [])
+
+    def test_two_isolated_jumps_do_not_confirm_motion(self):
+        for frame, x in enumerate([100, 100, 100, 103, 103, 106]):
+            self.assertEqual(self.step(frame, bike(x)), [])
+
     def test_crossing(self):
         for t in range(24):
             tracks = self.step(t, bike(100+6*t, 100), bike(242-6*t, 106))

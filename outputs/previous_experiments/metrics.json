@@ -1,0 +1,34 @@
+{
+  "model": "yolo11n.pt",
+  "imgsz": 960,
+  "confidence": 0.2,
+  "road_tiles": true,
+  "road_passes": [
+    {
+      "imgsz": 960,
+      "confidence": 0.12
+    },
+    {
+      "imgsz": 1280,
+      "confidence": 0.07
+    }
+  ],
+  "backend": "PyTorch 2.13.0+cpu CPU",
+  "cpu": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+  "logical_cpus": 8,
+  "ram_gib": 15.81,
+  "threads": 4,
+  "python": "3.13.5",
+  "frames": 300,
+  "fps": 10,
+  "duration_s": 30.0,
+  "processing_s": 310.8967632999993,
+  "processing_fps": 0.9649505411882192,
+  "ms_per_frame": 1036.322544333331,
+  "detector_ms": 999.7381989996453,
+  "tracker_ms": 17.520076667133253,
+  "load_s": 0.06339979998301715,
+  "warmup_s": 3.946757500001695,
+  "public_ids": 168,
+  "public_rows": 2158
+}
