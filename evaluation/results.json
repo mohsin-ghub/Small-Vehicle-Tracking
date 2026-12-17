@@ -1,194 +1,1315 @@
 {
-  "detections": {
-    "matched": 39,
-    "annotated": 40,
-    "small_matched": 9,
-    "small_annotated": 9
+  "vehicles": 17,
+  "instances": 67,
+  "labeled_frames": 16,
+  "small_vehicles": 10,
+  "detections": 3115,
+  "small_detections": 206,
+  "continuity": {
+    "baseline": {
+      "rows": 2076,
+      "ids": 160,
+      "small_rows": 66,
+      "frames_with_tracks": 297,
+      "ids_with_gaps": 94,
+      "gaps": 252,
+      "ids_under_four_rows": 40
+    },
+    "final": {
+      "rows": 2038,
+      "ids": 168,
+      "small_rows": 67,
+      "frames_with_tracks": 297,
+      "ids_with_gaps": 89,
+      "gaps": 236,
+      "ids_under_four_rows": 47
+    }
   },
-  "public_tracks": {
-    "matched": 37,
-    "annotated": 40,
-    "small_matched": 7,
-    "small_annotated": 9,
-    "histories": {
-      "red_right_early": [
-        [
-          60,
-          null
-        ]
-      ],
-      "dark_right_early": [
-        [
-          60,
-          null
-        ]
-      ],
-      "cream": [
-        [
-          119,
-          52
-        ],
-        [
-          120,
-          52
-        ],
-        [
-          121,
-          52
-        ],
-        [
-          122,
-          52
-        ],
-        [
-          123,
-          52
-        ],
-        [
-          124,
-          52
-        ],
-        [
-          125,
-          52
-        ],
-        [
-          130,
-          52
-        ]
-      ],
-      "red_behind": [
-        [
-          119,
-          null
-        ],
-        [
-          120,
-          64
-        ],
-        [
-          121,
-          64
-        ],
-        [
-          122,
-          64
-        ],
-        [
-          123,
-          64
-        ],
-        [
-          124,
-          64
-        ],
-        [
-          125,
-          64
-        ],
-        [
-          130,
-          64
-        ]
-      ],
-      "teal_lead": [
-        [
-          119,
-          51
-        ],
-        [
-          120,
-          51
-        ],
-        [
-          121,
-          51
-        ],
-        [
-          122,
-          51
-        ],
-        [
-          123,
-          51
-        ],
-        [
-          124,
-          51
-        ],
-        [
-          125,
-          51
-        ]
-      ],
-      "yellow_mask": [
-        [
-          119,
-          55
-        ],
-        [
-          120,
-          55
-        ],
-        [
-          121,
-          55
-        ],
-        [
-          122,
-          55
-        ],
-        [
-          123,
-          55
-        ],
-        [
-          124,
-          55
-        ],
-        [
-          125,
-          55
-        ]
-      ],
-      "white_follower": [
-        [
-          119,
-          32
-        ],
-        [
-          120,
-          32
-        ],
-        [
-          121,
-          32
-        ],
-        [
-          122,
-          32
-        ],
-        [
-          123,
-          32
-        ],
-        [
-          124,
-          32
-        ],
-        [
-          125,
-          32
-        ]
-      ],
-      "blue_right_late": [
-        [
-          220,
-          121
-        ]
+  "iou_0.30": {
+    "detector": {
+      "matched": 49,
+      "annotated": 67,
+      "small_matched": 15,
+      "small_annotated": 29,
+      "small_vehicles_hit": [
+        "red_behind",
+        "red_right_early",
+        "right_amber",
+        "right_dark",
+        "right_split"
       ]
     },
-    "id_switches_in_contiguous_samples": 0,
-    "fragments_in_contiguous_samples": 0
+    "baseline": {
+      "matched": 38,
+      "annotated": 67,
+      "small_matched": 7,
+      "small_annotated": 29,
+      "id_switches_in_contiguous_samples": 0,
+      "fragments_in_contiguous_samples": 0,
+      "small_vehicles_hit": [
+        "red_behind"
+      ],
+      "histories": {
+        "red_right_early": [
+          [
+            60,
+            null
+          ]
+        ],
+        "dark_right_early": [
+          [
+            60,
+            null
+          ]
+        ],
+        "cream": [
+          [
+            119,
+            51
+          ],
+          [
+            120,
+            51
+          ],
+          [
+            121,
+            51
+          ],
+          [
+            122,
+            51
+          ],
+          [
+            123,
+            51
+          ],
+          [
+            124,
+            51
+          ],
+          [
+            125,
+            51
+          ],
+          [
+            130,
+            51
+          ]
+        ],
+        "red_behind": [
+          [
+            119,
+            null
+          ],
+          [
+            120,
+            62
+          ],
+          [
+            121,
+            62
+          ],
+          [
+            122,
+            62
+          ],
+          [
+            123,
+            62
+          ],
+          [
+            124,
+            62
+          ],
+          [
+            125,
+            62
+          ],
+          [
+            130,
+            62
+          ]
+        ],
+        "teal_lead": [
+          [
+            119,
+            50
+          ],
+          [
+            120,
+            50
+          ],
+          [
+            121,
+            50
+          ],
+          [
+            122,
+            50
+          ],
+          [
+            123,
+            50
+          ],
+          [
+            124,
+            50
+          ],
+          [
+            125,
+            50
+          ]
+        ],
+        "yellow_mask": [
+          [
+            119,
+            55
+          ],
+          [
+            120,
+            55
+          ],
+          [
+            121,
+            55
+          ],
+          [
+            122,
+            55
+          ],
+          [
+            123,
+            55
+          ],
+          [
+            124,
+            55
+          ],
+          [
+            125,
+            55
+          ]
+        ],
+        "white_follower": [
+          [
+            119,
+            32
+          ],
+          [
+            120,
+            32
+          ],
+          [
+            121,
+            32
+          ],
+          [
+            122,
+            32
+          ],
+          [
+            123,
+            32
+          ],
+          [
+            124,
+            32
+          ],
+          [
+            125,
+            32
+          ]
+        ],
+        "central_lamp": [
+          [
+            120,
+            null
+          ],
+          [
+            122,
+            null
+          ],
+          [
+            124,
+            null
+          ]
+        ],
+        "blue_right_late": [
+          [
+            220,
+            115
+          ]
+        ],
+        "late_silver": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            null
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "late_dark_lamp": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            null
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "late_white_panel": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            131
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "right_amber": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "right_split": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "right_dark": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "rail_white_lamp": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "rail_triangle": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ]
+      }
+    },
+    "final": {
+      "matched": 39,
+      "annotated": 67,
+      "small_matched": 8,
+      "small_annotated": 29,
+      "id_switches_in_contiguous_samples": 0,
+      "fragments_in_contiguous_samples": 0,
+      "small_vehicles_hit": [
+        "red_behind"
+      ],
+      "histories": {
+        "red_right_early": [
+          [
+            60,
+            null
+          ]
+        ],
+        "dark_right_early": [
+          [
+            60,
+            null
+          ]
+        ],
+        "cream": [
+          [
+            119,
+            47
+          ],
+          [
+            120,
+            47
+          ],
+          [
+            121,
+            47
+          ],
+          [
+            122,
+            47
+          ],
+          [
+            123,
+            47
+          ],
+          [
+            124,
+            47
+          ],
+          [
+            125,
+            47
+          ],
+          [
+            130,
+            47
+          ]
+        ],
+        "red_behind": [
+          [
+            119,
+            64
+          ],
+          [
+            120,
+            64
+          ],
+          [
+            121,
+            64
+          ],
+          [
+            122,
+            64
+          ],
+          [
+            123,
+            64
+          ],
+          [
+            124,
+            64
+          ],
+          [
+            125,
+            64
+          ],
+          [
+            130,
+            64
+          ]
+        ],
+        "teal_lead": [
+          [
+            119,
+            53
+          ],
+          [
+            120,
+            53
+          ],
+          [
+            121,
+            53
+          ],
+          [
+            122,
+            53
+          ],
+          [
+            123,
+            53
+          ],
+          [
+            124,
+            53
+          ],
+          [
+            125,
+            53
+          ]
+        ],
+        "yellow_mask": [
+          [
+            119,
+            57
+          ],
+          [
+            120,
+            57
+          ],
+          [
+            121,
+            57
+          ],
+          [
+            122,
+            57
+          ],
+          [
+            123,
+            57
+          ],
+          [
+            124,
+            57
+          ],
+          [
+            125,
+            57
+          ]
+        ],
+        "white_follower": [
+          [
+            119,
+            34
+          ],
+          [
+            120,
+            34
+          ],
+          [
+            121,
+            34
+          ],
+          [
+            122,
+            34
+          ],
+          [
+            123,
+            34
+          ],
+          [
+            124,
+            34
+          ],
+          [
+            125,
+            34
+          ]
+        ],
+        "central_lamp": [
+          [
+            120,
+            null
+          ],
+          [
+            122,
+            null
+          ],
+          [
+            124,
+            null
+          ]
+        ],
+        "blue_right_late": [
+          [
+            220,
+            121
+          ]
+        ],
+        "late_silver": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            null
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "late_dark_lamp": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            null
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "late_white_panel": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            139
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "right_amber": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "right_split": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "right_dark": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "rail_white_lamp": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "rail_triangle": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ]
+      }
+    }
+  },
+  "iou_0.50": {
+    "detector": {
+      "matched": 39,
+      "annotated": 67,
+      "small_matched": 6,
+      "small_annotated": 29,
+      "small_vehicles_hit": [
+        "red_behind",
+        "right_amber",
+        "right_dark",
+        "right_split"
+      ]
+    },
+    "baseline": {
+      "matched": 30,
+      "annotated": 67,
+      "small_matched": 0,
+      "small_annotated": 29,
+      "id_switches_in_contiguous_samples": 0,
+      "fragments_in_contiguous_samples": 0,
+      "small_vehicles_hit": [],
+      "histories": {
+        "red_right_early": [
+          [
+            60,
+            null
+          ]
+        ],
+        "dark_right_early": [
+          [
+            60,
+            null
+          ]
+        ],
+        "cream": [
+          [
+            119,
+            51
+          ],
+          [
+            120,
+            51
+          ],
+          [
+            121,
+            51
+          ],
+          [
+            122,
+            51
+          ],
+          [
+            123,
+            51
+          ],
+          [
+            124,
+            51
+          ],
+          [
+            125,
+            51
+          ],
+          [
+            130,
+            51
+          ]
+        ],
+        "red_behind": [
+          [
+            119,
+            null
+          ],
+          [
+            120,
+            null
+          ],
+          [
+            121,
+            null
+          ],
+          [
+            122,
+            null
+          ],
+          [
+            123,
+            null
+          ],
+          [
+            124,
+            null
+          ],
+          [
+            125,
+            null
+          ],
+          [
+            130,
+            null
+          ]
+        ],
+        "teal_lead": [
+          [
+            119,
+            50
+          ],
+          [
+            120,
+            50
+          ],
+          [
+            121,
+            50
+          ],
+          [
+            122,
+            50
+          ],
+          [
+            123,
+            50
+          ],
+          [
+            124,
+            50
+          ],
+          [
+            125,
+            50
+          ]
+        ],
+        "yellow_mask": [
+          [
+            119,
+            55
+          ],
+          [
+            120,
+            55
+          ],
+          [
+            121,
+            55
+          ],
+          [
+            122,
+            55
+          ],
+          [
+            123,
+            55
+          ],
+          [
+            124,
+            55
+          ],
+          [
+            125,
+            55
+          ]
+        ],
+        "white_follower": [
+          [
+            119,
+            32
+          ],
+          [
+            120,
+            32
+          ],
+          [
+            121,
+            32
+          ],
+          [
+            122,
+            32
+          ],
+          [
+            123,
+            32
+          ],
+          [
+            124,
+            32
+          ],
+          [
+            125,
+            32
+          ]
+        ],
+        "central_lamp": [
+          [
+            120,
+            null
+          ],
+          [
+            122,
+            null
+          ],
+          [
+            124,
+            null
+          ]
+        ],
+        "blue_right_late": [
+          [
+            220,
+            null
+          ]
+        ],
+        "late_silver": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            null
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "late_dark_lamp": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            null
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "late_white_panel": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            131
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "right_amber": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "right_split": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "right_dark": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "rail_white_lamp": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "rail_triangle": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ]
+      }
+    },
+    "final": {
+      "matched": 31,
+      "annotated": 67,
+      "small_matched": 1,
+      "small_annotated": 29,
+      "id_switches_in_contiguous_samples": 0,
+      "fragments_in_contiguous_samples": 0,
+      "small_vehicles_hit": [
+        "red_behind"
+      ],
+      "histories": {
+        "red_right_early": [
+          [
+            60,
+            null
+          ]
+        ],
+        "dark_right_early": [
+          [
+            60,
+            null
+          ]
+        ],
+        "cream": [
+          [
+            119,
+            47
+          ],
+          [
+            120,
+            47
+          ],
+          [
+            121,
+            47
+          ],
+          [
+            122,
+            47
+          ],
+          [
+            123,
+            47
+          ],
+          [
+            124,
+            47
+          ],
+          [
+            125,
+            47
+          ],
+          [
+            130,
+            47
+          ]
+        ],
+        "red_behind": [
+          [
+            119,
+            64
+          ],
+          [
+            120,
+            null
+          ],
+          [
+            121,
+            null
+          ],
+          [
+            122,
+            null
+          ],
+          [
+            123,
+            null
+          ],
+          [
+            124,
+            null
+          ],
+          [
+            125,
+            null
+          ],
+          [
+            130,
+            null
+          ]
+        ],
+        "teal_lead": [
+          [
+            119,
+            53
+          ],
+          [
+            120,
+            53
+          ],
+          [
+            121,
+            53
+          ],
+          [
+            122,
+            53
+          ],
+          [
+            123,
+            53
+          ],
+          [
+            124,
+            53
+          ],
+          [
+            125,
+            53
+          ]
+        ],
+        "yellow_mask": [
+          [
+            119,
+            57
+          ],
+          [
+            120,
+            57
+          ],
+          [
+            121,
+            57
+          ],
+          [
+            122,
+            57
+          ],
+          [
+            123,
+            57
+          ],
+          [
+            124,
+            57
+          ],
+          [
+            125,
+            57
+          ]
+        ],
+        "white_follower": [
+          [
+            119,
+            34
+          ],
+          [
+            120,
+            34
+          ],
+          [
+            121,
+            34
+          ],
+          [
+            122,
+            34
+          ],
+          [
+            123,
+            34
+          ],
+          [
+            124,
+            34
+          ],
+          [
+            125,
+            34
+          ]
+        ],
+        "central_lamp": [
+          [
+            120,
+            null
+          ],
+          [
+            122,
+            null
+          ],
+          [
+            124,
+            null
+          ]
+        ],
+        "blue_right_late": [
+          [
+            220,
+            null
+          ]
+        ],
+        "late_silver": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            null
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "late_dark_lamp": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            null
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "late_white_panel": [
+          [
+            258,
+            null
+          ],
+          [
+            260,
+            139
+          ],
+          [
+            262,
+            null
+          ]
+        ],
+        "right_amber": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "right_split": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "right_dark": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "rail_white_lamp": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ],
+        "rail_triangle": [
+          [
+            284,
+            null
+          ],
+          [
+            285,
+            null
+          ],
+          [
+            286,
+            null
+          ]
+        ]
+      }
+    }
   }
 }

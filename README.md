@@ -1,53 +1,38 @@
 # Small vehicle detection and tracking
 
-This Python pipeline detects bicycles and motorcycles in fixed-camera video, assigns IDs to moving vehicles and suppresses parked ones. The assignment calls for 1280×720 video at 10 FPS for at least 30 seconds, genuinely small targets, a tracking challenge such as occlusion and a custom tracker.
-
-| Demonstration | Evidence | Result |
-| --- | --- | --- |
-| Vietnam street · primary | 455 frames, 45.5 s · [metrics](outputs/metrics.json) · [tracks](outputs/tracks.csv) · [detections](outputs/detections.json) | 17 IDs, 216 public boxes. **0 of 1,277 detections** had both sides below 40 px. |
-| Taipei Bridge · supplementary | 300 frames, 30 s · [input](data/input.mp4) · [archived output](outputs/previous_experiments/tracked_old.mp4) · [scores](evaluation/results.json) | **7/9 small public-track matches**. Eight annotations show the same scooter. |
-
-**Availability and limits.** The local submission includes `data/vehicle_tracking_demo.mp4` and `outputs/tracked.mp4`. GitHub omits both because the original source and redistribution permission are unverified. A clone can run the Taipei example below. The primary clip does not satisfy the small-target requirement. See the [compliance report](COMPLIANCE.md).
+The [30 s Taipei Bridge clip](data/input.mp4) shows approaching scooters, heavy occlusion and exits at 1280 × 720 and 10 FPS. The [annotated video](outputs/tracked.mp4) shows observed moving boxes and IDs. Frame numbers in the CSV and report start at zero. The video counter starts at one.
 
 ## Run on Windows
 
-Use 64-bit Python 3.13 and PowerShell from the project root. Setup downloads the CPU packages and pretrained checkpoint.
+Use 64-bit Python 3.13 and PowerShell in the extracted project root. Internet access is needed for setup. The last four commands run tests, regenerate the demo, score it and rebuild the evidence panels.
 
-```powershell
+~~~powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 curl.exe --fail --location --output yolo11n.pt 'https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt'
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
-```
+.\.venv\Scripts\python.exe -B main.py --road-tiles --cache outputs/detections.json
+.\.venv\Scripts\python.exe -B evaluate.py | Set-Content -Encoding utf8 evaluation/results.json
+.\.venv\Scripts\python.exe -B evidence.py
+~~~
 
-Checkpoint SHA-256 `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1` · [Ultralytics terms](https://www.ultralytics.com/license).
+The checkpoint SHA-256 is `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1`. See [Ultralytics model terms](https://www.ultralytics.com/license). The video command replaces the MP4, tracks, metrics and requested cache. For other 720p, 10 FPS clips of at least 30 seconds, pass --input, --output and --no-road-tiles. The road crop is camera-specific.
 
-**GitHub or local package.** Recompute the archived scores without inference, then optionally run the current tracker on Taipei in a separate directory.
+## Method
 
-```powershell
-.\.venv\Scripts\python.exe -B evaluate.py --labels evaluation/labels.csv --detections evaluation/detections.json --tracks outputs/previous_experiments/tracks.csv
-.\.venv\Scripts\python.exe -B main.py --input data/input.mp4 --output rerun/taipei/tracked.mp4 --road-tiles --cache rerun/taipei/detections.json
-```
+- **Small** means both visible box dimensions are below 40 px in the submitted frame. Pretrained YOLO11n keeps inference feasible on a CPU. It predicts COCO bicycles and motorcycles at 960 px and confidence 0.20. Two zoomed passes on the distant road use 960/0.12 and 1280/0.07. Overlap and containment suppress duplicates. Zoom helps recover distant vehicles but can merge occluded scooters or accept false alarms.
+- **Association** uses smoothed constant velocity. Distance to the predicted center dominates the Hungarian cost because fast objects can lose overlap. IoU, heading, scale and age refine the cost. A weak-overlap match cannot abruptly collapse the area of an established track. Recovery after 0.45 s requires predicted overlap and compatible proportions.
+- **Moving** requires displacement, speed, consistent forward steps and translation of both opposing edges. Candidates need four observations over at least 0.29 s, or three for small smoothed boxes where sightings are sparse. This reduces parked-box jitter. Sustained stops hide IDs. Unmatched candidates expire after 0.45 s and confirmed tracks after 0.9 s, sooner on predicted exit.
 
-**Local primary input required.** The following command uses the default Vietnam input and replaces the primary MP4, CSV, metrics and cache. Omit `--cache` to leave the cache untouched.
+## Results and limits
 
-```powershell
-.\.venv\Scripts\python.exe -B main.py --cache outputs/detections.json
-```
+On an Intel Core i7-8665U, 15.81 GiB RAM, four Torch CPU threads, 300 frames took **395.68 s at 0.758 FPS**, excluding startup and warm-up. The final run produced 168 IDs and 2,038 rows. [Runtime](outputs/metrics.json) · [Tracks](outputs/tracks.csv) · [Detailed comparison](COMPLIANCE.md)
 
-## Architecture and results
+At IoU 0.30, the tracker matched 39/67 labeled observations, including 8/29 small ones. At 0.50 it matched 31/67 and 1/29. All eight small matches cover one of ten labeled small vehicles. [Exit sequence](outputs/exit.png) · [Small examples](outputs/small.png)
 
-1. **Detection.** OpenCV reads frames. PyTorch runs pretrained YOLO11n for its small CPU footprint. Full-frame inference uses a 960 px long side and 0.20 confidence. Taipei alone adds 960 and 1280 px road crops at 0.12 and 0.07 confidence. These recover distant riders but can increase false positives. Duplicate boxes are merged by overlap and containment.
-2. **Association.** The custom NumPy tracker predicts centers with smoothed constant velocity. SciPy's Hungarian assignment prioritizes predicted distance because fast riders can lose overlap between frames. Size and distance gates exclude implausible pairs. Overlap, direction, scale and time gaps also affect cost.
-3. **Motion and lifecycle.** Unmatched detections start candidates. Confirmation requires four observations over at least 0.29 s, size-relative displacement and speed, consistent forward steps and travel of both opposing box edges. This reduces false motion from resizing. Sustained stops hide IDs. Missing candidates expire after 0.45 s and confirmed tracks after 0.9 s, sooner on predicted exit.
+Long occlusions can transfer identities. Camera motion can resemble object motion. Faint distant scooters often lack enough consistent detections. Next I would label complete trajectories through crowded exits and measure how camera motion affects recovery before further tuning.
 
-On an Intel Core i7-8665U with four CPU threads and 15.81 GiB RAM, the [primary benchmark](outputs/previous_experiments/vietnam_benchmark.json) took **84.45 s at 5.39 FPS**. The [latest run](outputs/metrics.json) took 122.13 s at 3.73 FPS with identical video, tracks and detections. Both rates exclude startup and fall below 10 FPS. All 13 tests passed. No parked IDs or switches were seen in reviewed primary sequences. The right post hides exits, slow starts can delay confirmation and camera movement can mimic vehicle motion. I would next label distinct distant riders and stopped vehicles across independent cameras.
+## Video credit
 
-## Layout and credits
-
-`main.py` runs inference and annotation. `tracker.py` handles motion and IDs. `evaluate.py` scores the Taipei records. `tests/` holds regression tests. `data/` holds inputs, `outputs/` primary records, `outputs/previous_experiments/` the Taipei archive and `evaluation/` its labels, detections and scores.
-
-The user supplied the Vietnam montage. Its 455 displayed frames were re-encoded at 10 FPS without spatial changes or audio. The output adds overlays.
-
-Tze Chiang Hao filmed [Taipei Bridge](https://commons.wikimedia.org/wiki/File:June_2023_motorcycle_waterfall_on_Taipei_Bridge_by_rush_hour_commuters_08.webm) on 9 June 2023. The excerpt uses seconds 2–32, every sixth frame at 60 FPS, resized from 782×782 to 720×720 with 280 px padding per side and no audio. The output adds overlays. Both Taipei adaptations use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Retain credit and license links, identify changes and share further adaptations under the same or a compatible license.
+[Original footage](https://commons.wikimedia.org/wiki/File:June_2023_motorcycle_waterfall_on_Taipei_Bridge_by_rush_hour_commuters_08.webm) by Tze Chiang Hao, 9 June 2023. The existing excerpt uses seconds 2–32, every sixth frame at 60 FPS, resized uniformly from 782 × 782 to 720 × 720 with 280 px of padding on each side, without audio. The annotated video and diagnostic crops add overlays. These video and image adaptations are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Retain the credit, license link and description of changes when redistributing.

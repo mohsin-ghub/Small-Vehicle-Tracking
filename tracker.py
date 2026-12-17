@@ -54,7 +54,10 @@ class Track:
         self.history.append((now, point, det.box))
         while now - self.history[0][0] > 0.9:
             self.history.popleft()
-        if len(self.history) < 4:
+        # Distant detections are intermittent. Three observations still
+        # require both steps to advance and the same minimum elapsed time.
+        minimum = 3 if self.id is None and max(self.size) < 40 else 4
+        if len(self.history) < minimum:
             return
         elapsed = now - self.history[0][0]
         if elapsed < 0.29:
@@ -102,7 +105,22 @@ class Tracker:
             cosine = np.clip(displacement @ track.velocity / (travel * speed), -1, 1)
             direction = (1 - cosine) / 2
         predicted_box = np.r_[predicted - track.size / 2, predicted + track.size / 2]
-        return (0.66 * distance / gate + 0.12 * (1 - iou(predicted_box, det.box))
+        overlap = iou(predicted_box, det.box)
+        # After a gap that resets motion history, require a plausible return.
+        # Uniform approach changes scale while preserving aspect ratio.
+        observed = det.box[2:] - det.box[:2]
+        if track.id is not None and gap > 0.45:
+            scale = observed / track.size
+            if overlap == 0 or max(scale) > 1.6 * min(scale):
+                return np.inf
+        # An abrupt loss of area needs spatial support. Fast, same-size
+        # vehicles may still move more than a box width between frames.
+        if track.id is not None and overlap < 0.35:
+            # Allow four pixels of uncertainty on each side for tiny boxes.
+            upper_size = observed + 8
+            if np.prod(upper_size) < 0.4 * np.prod(track.size):
+                return np.inf
+        return (0.66 * distance / gate + 0.12 * (1 - overlap)
                 + 0.12 * direction + 0.10 * size_change + 0.06 * max(0, gap - 0.1))
 
     def update(self, detections, now, width=1280, height=720):

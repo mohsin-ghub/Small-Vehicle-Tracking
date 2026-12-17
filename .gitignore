@@ -51,4 +51,4 @@ secrets*.json
 *.mkv
 *.webm
 !/data/input.mp4
-!/outputs/previous_experiments/tracked_old.mp4
+!/outputs/tracked.mp4

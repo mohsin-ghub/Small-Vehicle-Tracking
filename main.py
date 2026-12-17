@@ -91,8 +91,13 @@ def label(frame, text, x, y, color):
 
 
 def run(args):
-    if args.input.resolve() == args.output.resolve():
-        raise ValueError("Input and output must use separate paths.")
+    temp = args.output.with_name(args.output.stem + ".partial.mp4")
+    paths = [args.input, args.weights, args.output, temp,
+             args.output.parent / "tracks.csv", args.output.parent / "metrics.json"]
+    if args.cache:
+        paths.append(args.cache)
+    if len({path.resolve() for path in paths}) != len(paths):
+        raise ValueError("Input, weights, output, temporary file, reports and cache must use separate paths.")
     if args.output.suffix.lower() != ".mp4":
         raise ValueError("Output must be an .mp4 path.")
     torch.set_num_threads(args.threads)
@@ -103,7 +108,8 @@ def run(args):
         cap.release()
         raise ValueError(f"Expected 1280x720, 10 FPS, at least 300 frames. Read {expected}.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    temp = args.output.with_name(args.output.stem + ".partial.mp4")
+    if args.cache:
+        args.cache.parent.mkdir(parents=True, exist_ok=True)
     writer = None
     rows, raw = [], []
     det_time = track_time = 0.0
@@ -140,7 +146,7 @@ def run(args):
                 name = track.labels.most_common(1)[0][0]
                 color = tuple(95 + (track.id * multiplier) % 145 for multiplier in (37, 67, 101))
                 cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2, cv2.LINE_AA)
-                label(frame, f"#{track.id} {name}", x1, y1 - 4, color)
+                label(frame, f"#{track.id}", x1, y1 - 4, color)
                 rows.append([count, f"{now:.1f}", track.id, name, round(det.score, 4),
                              *np.round(det.box, 2).tolist()])
             label(frame, f"Moving: {len(visible)}  |  Frame: {count + 1}", 12, 24, (237, 237, 237))
@@ -192,13 +198,14 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", default=Path("data/vehicle_tracking_demo.mp4"), type=Path)
+    parser.add_argument("--input", default=Path("data/input.mp4"), type=Path)
     parser.add_argument("--output", default=Path("outputs/tracked.mp4"), type=Path)
     parser.add_argument("--weights", type=Path, default=ROOT / "yolo11n.pt")
     parser.add_argument("--imgsz", type=int, default=960)
     parser.add_argument("--conf", type=float, default=0.20)
     parser.add_argument("--threads", type=int, default=min(4, os.cpu_count() or 1))
-    parser.add_argument("--road-tiles", action="store_true", help="Add two zoomed passes over the distant Taipei lanes.")
+    parser.add_argument("--road-tiles", action=argparse.BooleanOptionalAction, default=True,
+                        help="Add two zoomed passes over the distant Taipei lanes (disable for other scenes).")
     parser.add_argument("--cache", type=Path, help="Optional JSON file for detection observations.")
     args = parser.parse_args()
     if args.imgsz <= 0 or args.threads <= 0 or not 0 < args.conf < 1:
